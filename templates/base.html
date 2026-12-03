@@ -1,1 +1,10 @@
-base.html
+<!doctype html><html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>VPanel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell">
+<header class="top"><div><div class="brand">VPanel<span>.</span></div><small>مدیریت اشتراک‌ها</small></div>
+{% if session.get('logged_in') %}<form method="post" action="{{ url_for('logout') }}"><button class="ghost">خروج</button></form>{% endif %}</header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+<footer>VPanel · نسخه اولیه مدیریتی</footer></main></body></html>

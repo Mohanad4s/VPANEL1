@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<div class="welcome"><div><div class="eyebrow">ADMIN DASHBOARD</div><h1>داشبورد مدیریت</h1><p class="muted">نمای کلی کاربران و اشتراک‌ها</p></div><span class="live"><i></i> سیستم فعال</span></div>
+<div class="stats"><article class="stat"><span>کل کاربران</span><strong>{{ clients|length }}</strong><small>ثبت‌شده در پنل</small></article>
+<article class="stat"><span>اشتراک فعال</span><strong>{{ active }}</strong><small>فعال و منقضی‌نشده</small></article>
+<article class="stat"><span>غیرفعال / منقضی</span><strong>{{ expired }}</strong><small>نیازمند بررسی</small></article></div>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">NEW SUBSCRIPTION</div><h2>ساخت اشتراک</h2></div><span class="tag">مدیریت دستی</span></div>
+<form method="post" action="{{ url_for('add_client') }}" class="form-grid">
+<label>نام کاربری<input name="username" placeholder="مثلاً ali_01" maxlength="40" required></label>
+<label>حجم (GB)<input name="traffic_gb" type="number" min="1" max="100000" placeholder="50" required></label>
+<label>مدت (روز)<input name="duration_days" type="number" min="1" max="3650" placeholder="30" required></label>
+<button class="primary">＋ ثبت اشتراک</button></form></section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">CLIENTS</div><h2>کاربران</h2></div><span class="tag">{{ clients|length }} مورد</span></div>
+{% if clients %}<div class="table-wrap"><table><thead><tr><th>کاربر</th><th>حجم</th><th>انقضا</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
+{% for c in clients %}<tr><td class="user">{{ c.username }}</td><td>{{ c.traffic_gb }} GB</td><td>{{ c.expires_at[:10] }}</td><td><span class="state {{ c.status }}">{{ 'فعال' if c.status == 'active' else 'غیرفعال' }}</span></td><td><div class="actions">
+<form method="post" action="{{ url_for('toggle_client', client_id=c.id) }}"><button class="mini">{{ 'تعلیق' if c.status == 'active' else 'فعال‌سازی' }}</button></form>
+<form method="post" action="{{ url_for('delete_client', client_id=c.id) }}" onsubmit="return confirm('کاربر حذف شود؟')"><button class="mini danger">حذف</button></form></div></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">هنوز کاربری ثبت نشده است. اولین اشتراک را بسازید.</div>{% endif %}</section>
+<div class="disclaimer">این نسخه فقط مدیریت رکوردهای اشتراک را انجام می‌دهد؛ هنوز به هسته Xray متصل نیست و حجم مصرفی واقعی را اندازه‌گیری نمی‌کند.</div>
+{% endblock %}
